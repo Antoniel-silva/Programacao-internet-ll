@@ -86,7 +86,7 @@ interface ProductTableProps {
 }
 
 function ProductTable({ products, filterText, inStockOnly }: ProductTableProps) {
-  const rows: JSX.Element[] = [];
+  const rows: React.ReactNode[] = [];
   let lastCategory: string | null = null;
 
   products.forEach((product) => {
