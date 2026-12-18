@@ -1,0 +1,29 @@
+import { Request, Response, NextFunction } from "express";
+import { HttpError } from "../errors/HttpError.ts";
+
+export function errorHandler(
+  err: Error,
+  _req: Request,
+  res: Response,
+  _next: NextFunction
+) {
+  if (err instanceof HttpError) {
+    res.status(err.statusCode).json({
+      error: {
+        message: err.message,
+        statusCode: err.statusCode,
+        details: err.details,
+      },
+    });
+    return;
+  }
+
+  console.error(err);
+  res.status(500).json({
+    error: {
+      message: "Erro interno do servidor.",
+      statusCode: 500,
+      details: null,
+    },
+  });
+}
